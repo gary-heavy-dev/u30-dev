@@ -13,10 +13,10 @@ export default function SizeSlider({ value, onChange, schemaType, elementProps }
       <Label>{schemaType.title}</Label>
       <input
         type="range"
-        min={50}
+        min={20}
         max={100}
         step={10}
-        value={value ?? 50}
+        value={value ?? 100}
         onChange={handleChange}
         {...elementProps}
         style={{ width: '100%' }}

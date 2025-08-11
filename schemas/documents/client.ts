@@ -29,6 +29,12 @@ export default defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'logoAlternative',
+      title: 'Logo Alternative Color',
+      type: 'image',
+      description: 'Please upload the logo in light green. To be displayed on the industries page.',
+    }),
+    defineField({
       name: 'logoSize',
       title: 'Logo Width',
       type: 'number',

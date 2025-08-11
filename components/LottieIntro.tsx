@@ -9,7 +9,7 @@ export default function LottieIntro({ onComplete }: { onComplete: () => void }) 
   useEffect(() => {
     const timer = setTimeout(() => {
       handleIntroEnd()
-    }, 3000)
+    }, 4000)
     return () => clearTimeout(timer)
     //eslint-disable-next-line
   }, [onComplete])
@@ -28,7 +28,7 @@ export default function LottieIntro({ onComplete }: { onComplete: () => void }) 
         isDone ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <Lottie animationData={animationData} loop={true} className="w-[300px] h-[300px]" />
+      <Lottie animationData={animationData} loop={false} className="w-[300px] h-[300px]" />
       <button
         className="absolute bottom-10 left-0 right-0 text-body-small hover:underline cursor-pointer"
         onClick={handleIntroEnd}

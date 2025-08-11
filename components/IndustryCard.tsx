@@ -1,6 +1,7 @@
 'use client'
 
 import clsx from 'clsx'
+import { SanityImage } from 'components/SanityImage'
 import { useEffect, useState } from 'react'
 import { IndustryItem } from 'types/common'
 
@@ -84,20 +85,38 @@ export default function IndustryCard({ industry, index, open, setOpen }: Industr
       <div
         className={clsx(
           'overflow-hidden transition-all duration-500',
-          isOpen ? 'max-h-96 opacity-100 mt-4' : 'max-h-0 opacity-0'
+          isOpen ? 'opacity-100 mt-4' : 'max-h-0 opacity-0'
         )}
       >
-        <div className="flex flex-wrap justify-center lg:gap-6">
-          {industry.clients.map((client) => (
-            <div key={client._id} className="py-2 w-[45%] lg:w-40">
-              <InlineSVG
-                asset={client.logo.asset}
-                className="w-full h-auto"
-                fill={'#85c441'}
-                adjustedWidth={client.logoSize}
-              />
-            </div>
-          ))}
+        <div className="flex flex-wrap justify-center lg:gap-11">
+          {industry.clients.map((client) => {
+            const logoSize = client.logoSize
+
+            return (
+              <div key={client._id} className="py-2 min-h-[137px] w-[45%] lg:w-40">
+                {client.logoAlternative?.asset ? (
+                  <div className="flex h-full">
+                    <SanityImage
+                      asset={client.logoAlternative}
+                      alt={client.logoAlternative?.alt}
+                      maxWidth={150}
+                      style={{
+                        width: `${logoSize}%`,
+                      }}
+                      className="w-full h-auto m-auto"
+                    />
+                  </div>
+                ) : (
+                  <InlineSVG
+                    asset={client.logo.asset}
+                    className="w-full my-auto"
+                    fill={'#85c441'}
+                    adjustedWidth={client.logoSize}
+                  />
+                )}
+              </div>
+            )
+          })}
         </div>
       </div>
     </div>

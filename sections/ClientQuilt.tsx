@@ -11,13 +11,13 @@ function ClientItem({ client, isMarquee = false }: { client: Client; isMarquee?:
 
   return (
     <div
-      className={`flex justify-center items-center [&>figure]:flex-1 ${isMarquee ? 'w-40' : 'w-auto'}`}
+      className={`flex justify-center items-center border [&>figure]:flex-1 ${isMarquee ? 'w-40' : 'w-auto'}`}
     >
       <SanityImage
         asset={client.logo}
         alt={client.logo?.alt || client.title}
         className="size-full object-contain"
-        maxWidth={900}
+        maxWidth={180}
         style={{
           width: `${logoSize}%`,
           margin: 'auto',
@@ -41,7 +41,9 @@ function ClientMarquee({ clients }: { clients: Client[] }) {
   return (
     <Marquee autoFill>
       {clients.map((client, index) => (
-        <ClientItem client={client} isMarquee key={index} />
+        <div key={index} className="ml-10">
+          <ClientItem client={client} isMarquee />
+        </div>
       ))}
     </Marquee>
   )
