@@ -139,6 +139,10 @@ async function queryStaleRoutes(
       return await queryStalePageRoutes(client, body._id)
     case 'settings':
       return await queryAllRoutes(client)
+    case 'client':
+      return await queryAllRoutes(client)
+    case 'sanity.imageAsset':
+      return await queryAllRoutes(client)
     default:
       return await queryStaticRoute(body._type)
   }
