@@ -11,7 +11,7 @@ function ClientItem({ client, isMarquee = false }: { client: Client; isMarquee?:
 
   return (
     <div
-      className={`flex justify-center items-center border [&>figure]:flex-1 ${isMarquee ? 'w-40' : 'w-auto'}`}
+      className={`flex justify-center items-center aspect-square [&>figure]:flex-1 ${isMarquee ? 'w-40' : 'w-auto'}`}
     >
       <SanityImage
         asset={client.logo}

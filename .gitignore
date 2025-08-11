@@ -20,6 +20,7 @@
 # misc
 .DS_Store
 *.pem
+*.tar.gz
 .vscode
 *.iml
 .idea
