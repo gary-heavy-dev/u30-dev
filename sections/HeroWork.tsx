@@ -128,50 +128,79 @@ export default function HeroWorkSection(props: ServicesSettings['hero']) {
     }, [blocks])
 
     useEffect(() => {
-      const interval = setInterval(() => {
-        const current = blocksRef.current
-        const candidates: number[] = []
+      let interval: NodeJS.Timeout | null = null
 
-        current.forEach((block, index) => {
-          const key = block.slug?.current?.toLowerCase()
-          const isModified = !!block.reference
+      const startInterval = () => {
+        if (!interval) {
+          interval = setInterval(() => {
+            const current = blocksRef.current
+            const candidates: number[] = []
 
-          if (isModifiedPhaseRef.current) {
-            if (key && !isModified && modifiedMap.has(key)) {
-              candidates.push(index)
+            current.forEach((block, index) => {
+              const key = block.slug?.current?.toLowerCase()
+              const isModified = !!block.reference
+
+              if (isModifiedPhaseRef.current) {
+                if (key && !isModified && modifiedMap.has(key)) {
+                  candidates.push(index)
+                }
+              } else {
+                const refKey = block.reference?.toLowerCase()
+                if (isModified && refKey && originalMap.has(refKey)) {
+                  candidates.push(index)
+                }
+              }
+            })
+
+            if (candidates.length === 0) {
+              isModifiedPhaseRef.current = !isModifiedPhaseRef.current
+              return
             }
-          } else {
-            const refKey = block.reference?.toLowerCase()
-            if (isModified && refKey && originalMap.has(refKey)) {
-              candidates.push(index)
-            }
-          }
-        })
 
-        if (candidates.length === 0) {
-          isModifiedPhaseRef.current = !isModifiedPhaseRef.current
-          return
+            const randomIndex = candidates[Math.floor(Math.random() * candidates.length)]
+            const currentBlock = current[randomIndex]
+
+            const key = isModifiedPhaseRef.current
+              ? currentBlock.slug?.current?.toLowerCase()
+              : currentBlock.reference?.toLowerCase()
+
+            const nextBlock = isModifiedPhaseRef.current
+              ? modifiedMap.get(key!)
+              : originalMap.get(key!)
+
+            if (!nextBlock) return
+
+            const newBlocks = [...current]
+            newBlocks[randomIndex] = nextBlock
+
+            blocksRef.current = newBlocks
+            setBlocks(newBlocks)
+          }, 3000)
         }
+      }
 
-        const randomIndex = candidates[Math.floor(Math.random() * candidates.length)]
-        const currentBlock = current[randomIndex]
+      const stopInterval = () => {
+        if (interval) {
+          clearInterval(interval)
+          interval = null
+        }
+      }
 
-        const key = isModifiedPhaseRef.current
-          ? currentBlock.slug?.current?.toLowerCase()
-          : currentBlock.reference?.toLowerCase()
+      const handleVisibilityChange = () => {
+        if (document.hidden) {
+          stopInterval()
+        } else {
+          startInterval()
+        }
+      }
 
-        const nextBlock = isModifiedPhaseRef.current ? modifiedMap.get(key!) : originalMap.get(key!)
+      document.addEventListener('visibilitychange', handleVisibilityChange)
+      startInterval()
 
-        if (!nextBlock) return
-
-        const newBlocks = [...current]
-        newBlocks[randomIndex] = nextBlock
-
-        blocksRef.current = newBlocks
-        setBlocks(newBlocks)
-      }, 3000)
-
-      return () => clearInterval(interval)
+      return () => {
+        stopInterval()
+        document.removeEventListener('visibilitychange', handleVisibilityChange)
+      }
     }, [modifiedMap, originalMap])
 
     return blocks
