@@ -113,7 +113,7 @@ export default function Header({ settings }: { settings: Settings }) {
           </div>
           {contactUrl && (
             <Link href={contactUrl} className="button mt-auto" onClick={() => setIsMenuOpen(false)}>
-              <span className="text-display pt-5 pb-6.5">{contactButtonText}</span>
+              <span className="text-display pt-6 pb-6">{contactButtonText}</span>
             </Link>
           )}
         </div>
