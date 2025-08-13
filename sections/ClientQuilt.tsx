@@ -1,6 +1,5 @@
 import clsx from 'clsx'
 import { SanityImage } from 'components/SanityImage'
-import Container from 'components/Structure/Container'
 import Marquee from 'react-fast-marquee'
 import { Client, ClientsSectionSettings } from 'types/common'
 
@@ -11,7 +10,7 @@ function ClientItem({ client, isMarquee = false }: { client: Client; isMarquee?:
 
   return (
     <div
-      className={`flex justify-center items-center aspect-square [&>figure]:flex-1 ${isMarquee ? 'w-32' : 'max-w-[98px] lg:max-w-[110px] border'}`}
+      className={`flex justify-center items-center aspect-square [&>figure]:flex-1 ${isMarquee ? 'w-32' : 'max-w-[98px] lg:max-w-[110px]'}`}
     >
       <SanityImage
         asset={client.logo}

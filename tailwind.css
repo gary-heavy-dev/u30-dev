@@ -248,4 +248,13 @@
     background-color: var(--color-dark-green);
     border-top-left-radius: var(--radius-2xl);
   }
+
+  .fade-image {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .fade-image.is-loaded {
+    opacity: 1;
+  }
 }
