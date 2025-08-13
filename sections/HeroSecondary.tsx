@@ -8,9 +8,9 @@ export default function HeroSecondary(props: CareersSettings['hero']) {
   const { title, description, heroType } = props
 
   return (
-    <Section className="px-4 pt-8 pb-4 md:px-6.5 md:pt-10">
-      <Grid className="mb-12 lg:mb-5">
-        <h1 className="h1 text-dark-green col-span-full lg:col-span-4 mb-6 lg:mb-8">{title}</h1>
+    <Section className="px-4 pt-8 pb-4 md:px-6.5 md:pt-10 md:pb-6">
+      <Grid className="mb-12 lg:mb-20">
+        <h1 className="h1 text-dark-green col-span-full lg:col-span-4 mb-6">{title}</h1>
         {description && (
           <PortableTextParser
             content={description}

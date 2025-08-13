@@ -11,7 +11,7 @@ function ClientItem({ client, isMarquee = false }: { client: Client; isMarquee?:
 
   return (
     <div
-      className={`flex justify-center items-center aspect-square [&>figure]:flex-1 ${isMarquee ? 'w-40' : 'w-auto'}`}
+      className={`flex justify-center items-center aspect-square [&>figure]:flex-1 ${isMarquee ? 'w-32' : 'max-w-[98px] lg:max-w-[110px] border'}`}
     >
       <SanityImage
         asset={client.logo}
@@ -31,7 +31,9 @@ function ClientGrid({ clients }: { clients: Client[] }) {
   return (
     <div className="w-full max-w-264.5 mx-auto grid grid-cols-3 gap-x-4 gap-y-3.5 md:grid-cols-4 lg:grid-cols-6 lg:gap-x-6 lg:gap-y-0">
       {clients.map((client, index) => (
-        <ClientItem client={client} key={index} />
+        <div key={index} className="flex justify-center items-center">
+          <ClientItem client={client} />
+        </div>
       ))}
     </div>
   )

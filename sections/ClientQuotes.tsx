@@ -17,7 +17,9 @@ function ClientQuoteItem(props: QuoteItem) {
             maxWidth={160}
           />
         </div>
-        <p className="text-body text-dark-green lg:text-[26px] lg:leading-8.5">{quote}</p>
+        <p className="text-body text-dark-green lg:text-[26px] -indent-2 lg:-indent-3 lg:leading-8.5">
+          &ldquo;{quote}&rdquo;
+        </p>
       </div>
       <div className="w-full mt-3.5 bg-cream rounded-lg rounded-tr-3xl lg:w-fit lg:absolute lg:-bottom-24.5 lg:-left-4 lg:mt-0 lg:p-4">
         <div className="w-full p-6.5 bg-beige rounded-lg text-dark-green lg:w-82 lg:h-35 lg:mt-0 lg:px-9.5 lg:py-8.5">

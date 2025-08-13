@@ -80,20 +80,20 @@ export default function IndustryCard({ industry, index, open, setOpen }: Industr
         <ChevronIcon isOpen={isOpen} openStateColor={'#85c441'} />
       </div>
 
-      <h3 className="font-semibold text-xl leading-none">{industry.title}</h3>
+      <h3 className="font-semibold text-xl leading-none tracking-tight">{industry.title}</h3>
 
       <div
         className={clsx(
           'overflow-hidden transition-all duration-500',
-          isOpen ? 'opacity-100 mt-4' : 'max-h-0 opacity-0'
+          isOpen ? 'max-h-300 opacity-100 mt-4' : 'max-h-0 opacity-0'
         )}
       >
-        <div className="flex flex-wrap justify-center lg:gap-11">
+        <div className="flex flex-wrap justify-center gap-7">
           {industry.clients.map((client) => {
             const logoSize = client.logoSize
 
             return (
-              <div key={client._id} className="py-2 min-h-[137px] w-[45%] lg:w-40">
+              <div key={client._id} className="w-30 aspect-square lg:w-40">
                 {client.logoAlternative?.asset ? (
                   <div className="flex h-full">
                     <SanityImage

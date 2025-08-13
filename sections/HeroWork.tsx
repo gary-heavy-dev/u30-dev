@@ -3,7 +3,7 @@ import { PortableTextParser } from 'components/PortableTextParser'
 import { SanityImage } from 'components/SanityImage'
 import Container from 'components/Structure/Container'
 import Section from 'components/Structure/Section'
-import { animate,AnimatePresence, motion, useMotionValue } from 'motion/react'
+import { animate, AnimatePresence, motion, useMotionValue } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ServiceBlockItem } from 'types/common'
 import type { ServicesSettings } from 'types/pages'
@@ -35,7 +35,7 @@ function TextBlock({
   return (
     <motion.div
       className={`flex relative flex-col rounded-lg p-6 lg:min-h-0 lg:p-4 xl:p-8 justify-end ${className}`}
-      style={{ backgroundColor: bg, color: textColor, minHeight }}
+      style={{ backgroundColor: bg, minHeight }}
     >
       <AnimatePresence mode="wait">
         <motion.div
@@ -56,7 +56,9 @@ function TextBlock({
               />
             </div>
           )}
-          <h3 className="h3h4 text-inherit">{block.title}</h3>
+          <h3 className="h3h4 text-inherit" style={{ color: textColor }}>
+            {block.title}
+          </h3>
         </motion.div>
       </AnimatePresence>
     </motion.div>

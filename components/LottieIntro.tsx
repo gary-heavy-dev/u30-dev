@@ -27,10 +27,11 @@ export default function LottieIntro({ onComplete }: { onComplete: () => void }) 
       className={`fixed inset-0 z-50 bg-cream flex flex-col items-center justify-center transition-opacity duration-1000 ${
         isDone ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
+      onClick={handleIntroEnd}
     >
       <Lottie animationData={animationData} loop={false} className="w-[300px] h-[300px]" />
       <button
-        className="absolute bottom-10 left-0 right-0 text-body-small hover:underline cursor-pointer"
+        className="absolute bottom-10 left-0 text-dark-green right-0 text-body-small hover:underline cursor-pointer"
         onClick={handleIntroEnd}
       >
         SKIP INTRO
