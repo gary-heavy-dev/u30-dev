@@ -14,9 +14,21 @@ export default function Header({ settings }: { settings: Settings }) {
   const { logo, links: navItems, contactUrl, contactButtonText } = settings?.menu || {}
 
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isAtTop, setIsAtTop] = useState(true)
   const pathname = usePathname()
 
   const scrollDirection = useScrollDirection()
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsAtTop(window.scrollY === 0)
+    }
+
+    handleScroll()
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   const isActiveLink = (slug: string) => {
     if (slug === '/' && pathname === '/') return true
@@ -40,9 +52,11 @@ export default function Header({ settings }: { settings: Settings }) {
     }
   }, [isMenuOpen])
 
+  const shouldShowHeader = scrollDirection === 'up' || isAtTop
+
   return (
     <header
-      className={`sticky top-0 z-40 bg-cream p-4 transition-all duration-500 md:px-6.5 md:pt-6.5 md:pb-4 ${scrollDirection === 'up' ? 'translate-y-0' : '-translate-y-full'}`}
+      className={`sticky top-0 z-40 bg-cream p-4 transition-all duration-500 md:px-6.5 md:pt-6.5 md:pb-4 ${shouldShowHeader ? 'translate-y-0' : '-translate-y-full'}`}
     >
       <Container className="flex items-center justify-between w-full relative z-20">
         <Link

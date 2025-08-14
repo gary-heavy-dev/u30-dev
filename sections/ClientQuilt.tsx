@@ -10,7 +10,7 @@ function ClientItem({ client, isMarquee = false }: { client: Client; isMarquee?:
 
   return (
     <div
-      className={`flex justify-center items-center aspect-square [&>figure]:flex-1 ${isMarquee ? 'w-32' : 'max-w-[98px] lg:max-w-[110px]'}`}
+      className={`flex justify-center items-center aspect-square [&>figure]:flex-1 ${isMarquee ? 'w-32' : 'w-[98px] lg:w-[125px]'}`}
     >
       <SanityImage
         asset={client.logo}
