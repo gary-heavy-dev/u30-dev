@@ -1,4 +1,4 @@
-import { BlockContentIcon, DocumentsIcon, SearchIcon } from '@sanity/icons'
+import { BlockContentIcon, CodeIcon, DocumentsIcon, SearchIcon } from '@sanity/icons'
 import { defineField, defineType } from 'sanity'
 import flexibleSectionsField from 'schemas/fields/flexibleSections'
 import seoPageField from 'schemas/fields/seoPage'
@@ -19,6 +19,11 @@ export default defineType({
       name: 'sections',
       title: 'Content',
       icon: BlockContentIcon,
+    },
+    {
+      name: 'embed',
+      title: 'Embed Code',
+      icon: CodeIcon,
     },
   ],
   fields: [
@@ -47,5 +52,14 @@ export default defineType({
       group: 'sections',
     }),
     flexibleSectionsField,
+    defineField({
+      name: 'oneTrustNoticeSnippet',
+      title: 'OneTrust Privacy Notice Snippet',
+      description:
+        'Paste the relevant OneTrust Privacy Notice snippet here for legal/policy pages. This will render the privacy notice content from OneTrust.',
+      type: 'text',
+      group: 'embed',
+      rows: 15,
+    }),
   ],
 })

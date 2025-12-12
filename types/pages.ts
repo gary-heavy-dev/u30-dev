@@ -32,6 +32,7 @@ export interface GeneralPageSettings {
     }
     shareImage?: Image
   }
+  oneTrustNoticeSnippet?: string
 }
 
 export type HomepageSettings = GeneralPageSettings & {
